@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Romy Mwepu — Data Analyst Junior</title>
+<meta name="description" content="Portfolio data de Romy Mwepu — SQL, Python, Power BI. Projets, compétences et parcours." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4F5F1;
+    --paper-raised:#FFFFFF;
+    --ink:#14213D;
+    --ink-soft:#4A5568;
+    --ink-faint:#8A93A6;
+    --line:#D8DAD3;
+    --teal:#1F8A82;
+    --teal-soft:#E4F1EF;
+    --amber:#E08E45;
+    --radius:2px;
+    --maxw:1080px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+    margin:0;
+    color:var(--ink);
+  }
+  a{color:var(--teal); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  :focus-visible{outline:2px solid var(--teal); outline-offset:3px;}
+
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.02em;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--teal);
+    display:flex;
+    align-items:center;
+    gap:0.6em;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px;
+    background:var(--teal);
+    display:inline-block;
+  }
+
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+  section{padding:88px 0; scroll-margin-top:76px;}
+  section + section{border-top:1px solid var(--line);}
+
+  /* ---------- Nav ---------- */
+  #nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(244,245,241,0.88);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  #nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:16px; padding-bottom:16px;
+  }
+  .nav-logo{
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:500; font-size:0.95rem;
+    color:var(--ink);
+  }
+  .nav-logo span{color:var(--teal);}
+  .nav-right{display:flex; align-items:center; gap:28px;}
+  .nav-links{list-style:none; display:flex; gap:28px; margin:0; padding:0;}
+  .nav-links a{
+    color:var(--ink-soft); font-size:0.88rem; font-weight:500;
+  }
+  .nav-links a:hover{color:var(--teal); text-decoration:none;}
+  #langToggle{
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem; font-weight:500;
+    border:1px solid var(--ink); background:transparent; color:var(--ink);
+    padding:6px 12px; border-radius:20px; cursor:pointer;
+  }
+  #langToggle:hover{background:var(--ink); color:var(--paper);}
+
+  /* ---------- Hero ---------- */
+  #hero{padding-top:72px; padding-bottom:56px; border-top:none;}
+  #hero .eyebrow{margin-bottom:22px;}
+  #hero h1{font-size:clamp(2.6rem, 6vw, 4.2rem); line-height:1.02;}
+  #hero .lede{
+    max-width:560px; font-size:1.12rem; color:var(--ink-soft);
+    margin-top:20px;
+  }
+  .hero-actions{display:flex; gap:14px; margin-top:32px; flex-wrap:wrap;}
+  .btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.82rem; letter-spacing:0.03em;
+    padding:12px 20px; border-radius:var(--radius);
+    display:inline-block; border:1px solid var(--ink);
+    color:var(--ink);
+  }
+  .btn:hover{text-decoration:none; background:var(--ink); color:var(--paper);}
+  .btn.primary{background:var(--teal); border-color:var(--teal); color:#fff;}
+  .btn.primary:hover{background:#186f68; border-color:#186f68; color:#fff;}
+
+  .chart-wrap{margin-top:56px;}
+  .chart-caption{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem; color:var(--ink-faint);
+    display:flex; justify-content:space-between;
+    max-width:720px; margin-top:6px;
+  }
+  #spark{width:100%; max-width:720px; height:auto; display:block;}
+  #spark .line{
+    fill:none; stroke:var(--teal); stroke-width:2;
+    stroke-dasharray:900; stroke-dashoffset:900;
+    animation:draw 1.8s ease forwards 0.3s;
+  }
+  #spark .node{fill:var(--paper); stroke:var(--ink); stroke-width:1.6;}
+  #spark .node.hi{fill:var(--teal); stroke:var(--teal);}
+  #spark .grid-line{stroke:var(--line); stroke-width:1;}
+  #spark text{font-family:'IBM Plex Mono', monospace; fill:var(--ink-soft);}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  @media (prefers-reduced-motion: reduce){
+    #spark .line{animation:none; stroke-dashoffset:0;}
+  }
+
+  /* ---------- Profil ---------- */
+  #profil .pull{
+    font-family:'Fraunces', serif; font-weight:400;
+    font-size:clamp(1.3rem, 2.6vw, 1.7rem);
+    line-height:1.45; color:var(--ink);
+    max-width:760px;
+  }
+  #profil .pull em{font-style:italic; color:var(--teal);}
+
+  /* ---------- Section headers ---------- */
+  .sec-head{margin-bottom:44px;}
+  .sec-head h2{font-size:1.9rem; margin-top:10px;}
+  .sec-head .sub{color:var(--ink-soft); margin-top:8px; max-width:560px;}
+
+  /* ---------- Projects ---------- */
+  .grid-2{
+    display:grid; grid-template-columns:1fr 1fr; gap:28px;
+  }
+  .card{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:30px;
+    display:flex; flex-direction:column;
+    transition:border-color 0.2s ease, transform 0.2s ease;
+  }
+  .card:hover{border-color:var(--teal); transform:translateY(-3px);}
+  .card h3{font-size:1.2rem; margin-bottom:4px;}
+  .tags{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 16px;}
+  .tag{
+    font-family:'IBM Plex Mono', monospace; font-size:0.7rem;
+    padding:4px 9px; border:1px solid var(--line); border-radius:20px;
+    color:var(--ink-soft);
+  }
+  .metric{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--teal); font-size:0.8rem; margin-bottom:14px;
+  }
+  .card ul{margin:0 0 20px; padding-left:18px; color:var(--ink-soft); font-size:0.94rem;}
+  .card li{margin-bottom:6px;}
+  .card .card-link{
+    margin-top:auto; font-family:'IBM Plex Mono', monospace;
+    font-size:0.82rem; font-weight:500;
+  }
+
+  /* ---------- Skills lab ---------- */
+  .chip-grid{display:flex; flex-wrap:wrap; gap:10px;}
+  .chip{
+    background:var(--teal-soft); color:#146059;
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem;
+    padding:8px 14px; border-radius:20px;
+  }
+  #skills-lab .note{margin-top:26px; color:var(--ink-faint); font-size:0.85rem; max-width:560px;}
+
+  /* ---------- Compétences ---------- */
+  .comp-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:32px 28px;
+  }
+  .comp-col h4{
+    font-family:'IBM Plex Mono', monospace; font-size:0.75rem;
+    text-transform:uppercase; letter-spacing:0.06em; color:var(--ink);
+    border-bottom:1px solid var(--line); padding-bottom:10px; margin-bottom:12px;
+  }
+  .comp-col p{color:var(--ink-soft); font-size:0.9rem; margin:0;}
+
+  /* ---------- Expérience timeline ---------- */
+  .timeline{position:relative; padding-left:26px;}
+  .timeline::before{
+    content:""; position:absolute; left:4px; top:6px; bottom:6px;
+    width:1px; background:var(--line);
+  }
+  .tl-item{position:relative; padding-bottom:36px;}
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:""; position:absolute; left:-26px; top:4px;
+    width:9px; height:9px; border-radius:50%;
+    background:var(--paper); border:2px solid var(--teal);
+  }
+  .tl-date{font-family:'IBM Plex Mono', monospace; font-size:0.75rem; color:var(--teal);}
+  .tl-item h3{font-size:1.05rem; margin-top:4px;}
+  .tl-item .role-loc{color:var(--ink-faint); font-size:0.85rem; margin-top:2px;}
+  .tl-item p{color:var(--ink-soft); font-size:0.92rem; margin-top:8px; max-width:620px;}
+
+  /* ---------- Formation & langues ---------- */
+  .grid-fl{display:grid; grid-template-columns:1.4fr 1fr; gap:48px;}
+  .fl-item{margin-bottom:20px;}
+  .fl-item h4{font-size:0.98rem; margin-bottom:3px;}
+  .fl-item .fl-meta{color:var(--ink-faint); font-size:0.82rem;}
+  .fl-item p{color:var(--ink-soft); font-size:0.88rem; margin-top:6px;}
+  .lang-row{display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--line); font-size:0.92rem;}
+  .lang-row:last-child{border-bottom:none;}
+  .lang-level{font-family:'IBM Plex Mono', monospace; color:var(--teal); font-size:0.8rem;}
+
+  /* ---------- Contact ---------- */
+  #contact{text-align:left;}
+  #contact h2{font-size:2.1rem; max-width:520px;}
+  .contact-grid{
+    display:grid; grid-template-columns:repeat(4, auto); gap:16px;
+    margin-top:36px;
+  }
+  .contact-item{
+    border:1px solid var(--line); border-radius:var(--radius);
+    padding:18px 20px; background:var(--paper-raised);
+  }
+  .contact-item .k{font-family:'IBM Plex Mono', monospace; font-size:0.68rem; color:var(--ink-faint); text-transform:uppercase; letter-spacing:0.06em;}
+  .contact-item .v{margin-top:6px; font-size:0.92rem; font-weight:500;}
+
+  footer{
+    padding:28px 0; text-align:center;
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem; color:var(--ink-faint);
+    border-top:1px solid var(--line);
+  }
+
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity 0.6s ease, transform 0.6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+  }
+
+  @media (max-width:760px){
+    .grid-2{grid-template-columns:1fr;}
+    .comp-grid{grid-template-columns:1fr 1fr;}
+    .grid-fl{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr 1fr;}
+    .nav-links{display:none;}
+    section{padding:56px 0;}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <div class="nav-logo">ROMY<span>·</span>MWEPU</div>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#profil" data-i18n="nav.profil">Profil</a></li>
+        <li><a href="#projets" data-i18n="nav.projets">Projets</a></li>
+        <li><a href="#competences" data-i18n="nav.competences">Compétences</a></li>
+        <li><a href="#experience" data-i18n="nav.experience">Expérience</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+      <button id="langToggle" aria-label="Switch language">EN</button>
+    </div>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="hero.eyebrow">Data Analyst Junior · Fribourg — Berne - Lausanne — Genève</div>
+    <h1>Romy Mwepu</h1>
+    <p class="lede" data-i18n="hero.lede">Informaticienne de gestion formée à l'analyse de données. Quatre ans à traduire des besoins métiers en KPIs et à fiabiliser des bases de données — aujourd'hui, je construis les pipelines et les dashboards qui répondent aux mêmes questions, plus vite.</p>
+    <div class="hero-actions">
+      <a href="#projets" class="btn primary" data-i18n="hero.cta1">Voir les projets</a>
+      <a href="#contact" class="btn" data-i18n="hero.cta2">Me contacter</a>
+    </div>
+
+    <div class="chart-wrap">
+      <svg id="spark" viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trajectoire de carrière">
+        <line class="grid-line" x1="0" y1="170" x2="720" y2="170"></line>
+        <path class="line" d="M10,150 C120,148 150,120 220,112 C320,100 340,70 420,58 C520,44 560,30 630,16 L630,16"></path>
+        <circle class="node" cx="10" cy="150" r="5"></circle>
+        <circle class="node" cx="220" cy="112" r="5"></circle>
+        <circle class="node" cx="420" cy="58" r="5"></circle>
+        <circle class="node hi" cx="630" cy="16" r="6"></circle>
+        <text x="10" y="188" font-size="11" data-i18n="hero.spark1">2021 · OFAC</text>
+        <text x="175" y="188" font-size="11" data-i18n="hero.spark2">2022 · Terrain IT</text>
+        <text x="385" y="188" font-size="11" data-i18n="hero.spark3">2025 · Bootcamp</text>
+        <text x="560" y="188" font-size="11" font-weight="500" data-i18n="hero.spark4">2026 · Portfolio</text>
+      </svg>
+      <div class="chart-caption">
+        <span data-i18n="hero.caption1">Contrôle qualité &amp; KPIs</span>
+        <span data-i18n="hero.caption2">→ Analyse &amp; pipelines data</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="profil" class="reveal">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="profil.eyebrow">Profil</div>
+    <p class="pull" style="margin-top:18px;" data-i18n="profil.pull">Curieuse et rigoureuse, à l'aise à l'interface entre métier et technique. Chez <em>OFAC</em>, j'exécutais des scripts SQL pour vérifier l'intégrité des données et je traduisais des besoins métiers en KPIs. Depuis, je me forme activement en <em>data engineering</em> et en analyse — SQL/PostgreSQL, Python, Power BI — avec des projets concrets publiés sur GitHub.</p>
+  </div>
+</section>
+
+<section id="projets" class="reveal">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow" data-i18n="projets.eyebrow">Projets</div>
+      <h2 data-i18n="projets.h2">Quatre projets, quatre étapes du cycle data</h2>
+      <p class="sub" data-i18n="projets.sub">De la modélisation à la visualisation — chaque projet documenté sur GitHub avec méthode et résultats.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 data-i18n="card1.title">Dashboard Power BI — Data Professional Survey</h3>
+        <div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Visualisation</span></div>
+        <div class="metric" data-i18n="card1.metric">630 professionnels analysés</div>
+        <ul>
+          <li data-i18n="card1.li1">Salaires par rôle, langages préférés, satisfaction professionnelle</li>
+          <li data-i18n="card1.li2">Mesures DAX et segmentation géographique</li>
+          <li data-i18n="card1.li3">Work-life balance 5.74/10 · satisfaction salariale 4.27/10</li>
+        </ul>
+        <a class="card-link" href="https://github.com/Baashile" target="_blank" rel="noopener" data-i18n="card.link">Voir sur GitHub →</a>
+      </div>
+
+      <div class="card">
+        <h3 data-i18n="card2.title">SQL — Gestion de Commandes Clients</h3>
+        <div class="tags"><span class="tag">PostgreSQL</span><span class="tag">SQL</span><span class="tag">Modélisation UML</span></div>
+        <div class="metric" data-i18n="card2.metric">4 tables normalisées</div>
+        <ul>
+          <li data-i18n="card2.li1">Modélisation complète MCD → MLD → MPD</li>
+          <li data-i18n="card2.li2">Clés primaires/étrangères, jointures, agrégations</li>
+          <li data-i18n="card2.li3">Fonction de fenêtrage <code>RANK()</code> pour le classement des clients</li>
+        </ul>
+        <a class="card-link" href="https://github.com/Baashile" target="_blank" rel="noopener" data-i18n="card.link">Voir sur GitHub →</a>
+      </div>
+
+      <div class="card">
+        <h3 data-i18n="card3.title">Mini-ETL Python — data_pipeline</h3>
+        <div class="tags"><span class="tag">Python</span><span class="tag">pytest</span><span class="tag">PostgreSQL</span><span class="tag">psycopg2</span></div>
+        <div class="metric" data-i18n="card3.metric">Pipeline modulaire testé</div>
+        <ul>
+          <li data-i18n="card3.li1">Extraction JSON → transformation (casting, validation) → chargement PostgreSQL</li>
+          <li data-i18n="card3.li2">Gestion des conflits avec <code>ON CONFLICT</code></li>
+          <li data-i18n="card3.li3">Tests unitaires pytest, structure et README professionnels</li>
+        </ul>
+        <a class="card-link" href="https://github.com/Baashile" target="_blank" rel="noopener" data-i18n="card.link">Voir sur GitHub →</a>
+      </div>
+
+      <div class="card">
+        <h3 data-i18n="card4.title">SQL — Data Cleaning &amp; EDA sur les Licenciements Mondiaux</h3>
+        <div class="tags"><span class="tag">MySQL</span><span class="tag">CTE</span><span class="tag">Window Functions</span></div>
+        <div class="metric" data-i18n="card4.metric">2020–2023 · tendances post-Covid</div>
+        <ul>
+          <li data-i18n="card4.li1">Nettoyage complet : doublons, standardisation, valeurs manquantes comblées par self-join</li>
+          <li data-i18n="card4.li2">CTEs et <code>ROW_NUMBER()</code> pour dédoublonnage et classements</li>
+          <li data-i18n="card4.li3">Top 5 des entreprises par année, progression cumulée des licenciements</li>
+        </ul>
+        <a class="card-link" href="https://github.com/Baashile" target="_blank" rel="noopener" data-i18n="card.link">Voir sur GitHub →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills-lab" class="reveal">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow" data-i18n="skills.eyebrow">Skills Lab</div>
+      <h2 data-i18n="skills.h2">Fondamentaux pratiqués et documentés</h2>
+      <p class="sub" data-i18n="skills.sub">Exercices approfondis en Python/Pandas et en gestion de versions — la base technique derrière les projets ci-dessus.</p>
+    </div>
+    <div class="chip-grid">
+      <span class="chip" data-i18n="chip1">Nettoyage de données</span>
+      <span class="chip" data-i18n="chip2">EDA</span>
+      <span class="chip" data-i18n="chip3">Filtrage &amp; tri</span>
+      <span class="chip" data-i18n="chip4">GroupBy &amp; agrégation</span>
+      <span class="chip" data-i18n="chip5">Indexing</span>
+      <span class="chip" data-i18n="chip6">Merge / Join / Concat</span>
+      <span class="chip" data-i18n="chip7">Lecture multi-formats</span>
+      <span class="chip" data-i18n="chip8">Visualisation Pandas</span>
+      <span class="chip" data-i18n="chip9">Web Scraping</span>
+      <span class="chip" data-i18n="chip10">Git &amp; GitHub</span>
+    </div>
+    <p class="note" data-i18n="skills.note">Notebooks détaillés disponibles sur demande ou en dépôt GitHub séparé — regroupés ici pour ne pas diluer les quatre projets principaux.</p>
+  </div>
+</section>
+
+<section id="competences" class="reveal">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow" data-i18n="comp.eyebrow">Compétences techniques</div>
+      <h2>Stack</h2>
+    </div>
+    <div class="comp-grid">
+      <div class="comp-col">
+        <h4 data-i18n="comp1.h4">SQL &amp; Bases de données</h4>
+        <p data-i18n="comp1.p">PostgreSQL, SQL (jointures, agrégations, fenêtrage, DDL/DML), contrôle qualité</p>
+      </div>
+      <div class="comp-col">
+        <h4 data-i18n="comp2.h4">Python</h4>
+        <p data-i18n="comp2.p">Scripts ETL, transformation de données, pandas, psycopg2, pytest</p>
+      </div>
+      <div class="comp-col">
+        <h4 data-i18n="comp3.h4">Data Viz &amp; BI</h4>
+        <p data-i18n="comp3.p">Power BI (DAX, dashboards), Excel avancé (analyse, modélisation, reporting)</p>
+      </div>
+      <div class="comp-col">
+        <h4 data-i18n="comp4.h4">Data Engineering</h4>
+        <p data-i18n="comp4.p">ETL, Docker, Airflow, Spark (bootcamp), pipelines de données</p>
+      </div>
+      <div class="comp-col">
+        <h4 data-i18n="comp5.h4">Analyse</h4>
+        <p data-i18n="comp5.p">KPIs, modélisation MCD/MLD/MPD, qualité des données, documentation</p>
+      </div>
+      <div class="comp-col">
+        <h4 data-i18n="comp6.h4">Scripting</h4>
+        <p data-i18n="comp6.p">Python, SQL, Bash, Git/GitHub</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="reveal">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow" data-i18n="exp.eyebrow">Expérience</div>
+      <h2 data-i18n="exp.h2">Parcours</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date mono">05/2021 – 01/2022</div>
+        <h3 data-i18n="exp1.title">Spécialiste Support Applicatif &amp; Data — OFAC</h3>
+        <div class="role-loc" data-i18n="exp1.loc">Coopérative des Pharmaciens Suisses · Berne</div>
+        <p data-i18n="exp1.p">Exécution de scripts SQL pour la vérification de l'intégrité et le contrôle qualité des données. Traduction des besoins métiers en KPIs et règles de calcul. Documentation technique bilingue FR/DE.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date mono">10/2022 – 11/2022</div>
+        <h3 data-i18n="exp2.title">Spécialiste CRM &amp; Gestion de Données — Terre des Hommes</h3>
+        <div class="role-loc" data-i18n="exp2.loc">Lausanne</div>
+        <p data-i18n="exp2.p">Contrôle qualité des données CRM — doublons, cohérence — via un outil Excel interfacé SAP.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date mono">12/2022 – 12/2024</div>
+        <h3 data-i18n="exp3.title">Coordinatrice IT — CIPEO</h3>
+        <div class="role-loc" data-i18n="exp3.loc">État de Vaud · Le Mont-sur-Lausanne</div>
+        <p data-i18n="exp3.p">Gestion et analyse de tickets IT, documentation structurée, reporting d'activité. Coordination de projets multi-sites.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="formation" class="reveal">
+  <div class="wrap">
+    <div class="grid-fl">
+      <div>
+        <div class="eyebrow" data-i18n="form.eyebrow">Formation &amp; certifications</div>
+        <div class="fl-item" style="margin-top:22px;">
+          <h4 data-i18n="form1.h4">Bachelor en Informatique de Gestion (en emploi)</h4>
+          <div class="fl-meta">HEG Genève (2020–2022) → EIA Lausanne (2022–2024)</div>
+          <p data-i18n="form1.p">SQL, bases de données, Python, Java, structures de données, analyse métier, modélisation.</p>
+        </div>
+        <div class="fl-item">
+          <h4 data-i18n="form2.h4">Data Engineering &amp; Analytics Bootcamp</h4>
+          <div class="fl-meta">DataMentoring.io · 2025</div>
+          <p data-i18n="form2.p">SQL/PostgreSQL, Python, Docker, Airflow, Spark, Power BI.</p>
+        </div>
+        <div class="fl-item">
+          <h4 data-i18n="form3.h4">Technical Support Fundamentals</h4>
+          <div class="fl-meta">Coursera · 2025</div>
+          <p data-i18n="form3.p">ITIL, réseaux, administration systèmes.</p>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow" data-i18n="lang.eyebrow">Langues</div>
+        <div style="margin-top:22px;">
+          <div class="lang-row"><span data-i18n="lang1.name">Français</span><span class="lang-level" data-i18n="lang1.level">Natif</span></div>
+          <div class="lang-row"><span data-i18n="lang2.name">Anglais</span><span class="lang-level" data-i18n="lang2.level">C1 — courant</span></div>
+          <div class="lang-row"><span data-i18n="lang3.name">Allemand</span><span class="lang-level" data-i18n="lang3.level">B1 — intermédiaire</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="reveal">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="contact.eyebrow">Contact</div>
+    <h2 style="margin-top:14px;" data-i18n="contact.h2">Disponible immédiatement, basée en Suisse romande.</h2>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <div class="k" data-i18n="contact.email">Email</div>
+        <div class="v"><a href="mailto:romymwepu@gmail.com">romymwepu@gmail.com</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="k" data-i18n="contact.phone">Téléphone</div>
+        <div class="v">+41 76 494 10 01</div>
+      </div>
+      <div class="contact-item">
+        <div class="k">LinkedIn</div>
+        <div class="v"><a href="https://www.linkedin.com/in/romy-mwepu/" target="_blank" rel="noopener">romy-mwepu</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="k">GitHub</div>
+        <div class="v"><a href="https://github.com/Baashile" target="_blank" rel="noopener">Baashile</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer data-i18n="footer">© 2026 Romy Mwepu — Portfolio Data</footer>
+
+<script>
+  const en = {
+    "nav.profil":"Profile", "nav.projets":"Projects", "nav.competences":"Skills",
+    "nav.experience":"Experience", "nav.contact":"Contact",
+    "hero.eyebrow":"Junior Data Analyst · Fribourg — Lausanne — Geneva",
+    "hero.lede":"Business IT graduate trained in data analysis. Four years translating business needs into KPIs and safeguarding data integrity — now I build the pipelines and dashboards that answer the same questions, faster.",
+    "hero.cta1":"View projects", "hero.cta2":"Get in touch",
+    "hero.spark1":"2021 · OFAC", "hero.spark2":"2022 · Field IT",
+    "hero.spark3":"2025 · Bootcamp", "hero.spark4":"2026 · Portfolio",
+    "hero.caption1":"Data integrity &amp; KPIs", "hero.caption2":"→ Analysis &amp; data pipelines",
+    "profil.eyebrow":"About",
+    "profil.pull":"Curious and rigorous, comfortable at the intersection of business and technology. At <em>OFAC</em>, I ran SQL scripts to verify data integrity and translated business needs into KPIs. Since then, I've been actively training in <em>data engineering</em> and analytics — SQL/PostgreSQL, Python, Power BI — with real projects published on GitHub.",
+    "projets.eyebrow":"Projects",
+    "projets.h2":"Four projects, four stages of the data cycle",
+    "projets.sub":"From modeling to visualization — each project documented on GitHub with method and results.",
+    "card1.title":"Power BI Dashboard — Data Professional Survey",
+    "card1.metric":"630 professionals analyzed",
+    "card1.li1":"Salaries by role, preferred languages, job satisfaction",
+    "card1.li2":"DAX measures and geographic segmentation",
+    "card1.li3":"Work-life balance 5.74/10 · salary satisfaction 4.27/10",
+    "card2.title":"SQL — Customer Order Management",
+    "card2.metric":"4 normalized tables",
+    "card2.li1":"Full MCD → MLD → MPD modeling",
+    "card2.li2":"Primary/foreign keys, joins, aggregations",
+    "card2.li3":"Window function <code>RANK()</code> for customer ranking",
+    "card3.title":"Python Mini-ETL — data_pipeline",
+    "card3.metric":"Tested modular pipeline",
+    "card3.li1":"JSON extraction → transformation (casting, validation) → PostgreSQL load",
+    "card3.li2":"Conflict handling with <code>ON CONFLICT</code>",
+    "card3.li3":"pytest unit tests, professional structure and README",
+    "card4.title":"SQL — Data Cleaning &amp; EDA on Global Layoffs",
+    "card4.metric":"2020–2023 · post-Covid trends",
+    "card4.li1":"Full cleanup: duplicates, standardization, missing values filled via self-join",
+    "card4.li2":"CTEs and <code>ROW_NUMBER()</code> for de-duplication and rankings",
+    "card4.li3":"Top 5 companies per year, cumulative layoff trends",
+    "card.link":"View on GitHub →",
+    "skills.eyebrow":"Skills Lab",
+    "skills.h2":"Fundamentals practiced and documented",
+    "skills.sub":"In-depth exercises in Python/Pandas and version control — the technical foundation behind the projects above.",
+    "chip1":"Data Cleaning", "chip2":"EDA", "chip3":"Filtering &amp; Sorting",
+    "chip4":"GroupBy &amp; Aggregation", "chip5":"Indexing", "chip6":"Merge / Join / Concat",
+    "chip7":"Multi-format Reading", "chip8":"Pandas Visualization", "chip9":"Web Scraping",
+    "chip10":"Git &amp; GitHub",
+    "skills.note":"Detailed notebooks available on request or in a separate GitHub repo — grouped here to keep the four main projects front and center.",
+    "comp.eyebrow":"Technical Skills",
+    "comp1.h4":"SQL &amp; Databases", "comp1.p":"PostgreSQL, SQL (joins, aggregations, window functions, DDL/DML), quality control",
+    "comp2.h4":"Python", "comp2.p":"ETL scripts, data transformation, pandas, psycopg2, pytest",
+    "comp3.h4":"Data Viz &amp; BI", "comp3.p":"Power BI (DAX, dashboards), advanced Excel (analysis, modeling, reporting)",
+    "comp4.h4":"Data Engineering", "comp4.p":"ETL, Docker, Airflow, Spark (bootcamp), data pipelines",
+    "comp5.h4":"Analysis", "comp5.p":"KPIs, MCD/MLD/MPD modeling, data quality, documentation",
+    "comp6.h4":"Scripting", "comp6.p":"Python, SQL, Bash, Git/GitHub",
+    "exp.eyebrow":"Experience", "exp.h2":"Background",
+    "exp1.title":"Application &amp; Data Support Specialist — OFAC",
+    "exp1.loc":"Swiss Pharmacists' Cooperative · Bern",
+    "exp1.p":"Ran SQL scripts to verify integrity and control data quality. Translated business needs into KPIs and calculation rules. Bilingual (FR/DE) technical documentation.",
+    "exp2.title":"CRM &amp; Data Management Specialist — Terre des Hommes",
+    "exp2.loc":"Lausanne",
+    "exp2.p":"CRM data quality control — duplicates, consistency — via an Excel tool interfaced with SAP.",
+    "exp3.title":"IT Coordinator — CIPEO",
+    "exp3.loc":"State of Vaud · Le Mont-sur-Lausanne",
+    "exp3.p":"Managed and analyzed IT tickets, structured documentation, activity reporting. Coordinated multi-site projects.",
+    "form.eyebrow":"Education &amp; Certifications",
+    "form1.h4":"Bachelor's in Business Information Systems (part-time)",
+    "form1.p":"SQL, databases, Python, Java, data structures, business analysis, modeling.",
+    "form2.h4":"Data Engineering &amp; Analytics Bootcamp",
+    "form2.p":"SQL/PostgreSQL, Python, Docker, Airflow, Spark, Power BI.",
+    "form3.h4":"Technical Support Fundamentals",
+    "form3.p":"ITIL, networking, systems administration.",
+    "lang.eyebrow":"Languages",
+    "lang1.name":"French", "lang1.level":"Native",
+    "lang2.name":"English", "lang2.level":"C1 — fluent",
+    "lang3.name":"German", "lang3.level":"B1 — intermediate",
+    "contact.eyebrow":"Contact",
+    "contact.h2":"Available immediately, based in French-speaking Switzerland.",
+    "contact.email":"Email", "contact.phone":"Phone",
+    "footer":"© 2026 Romy Mwepu — Data Portfolio"
+  };
+
+  const i18nEls = document.querySelectorAll('[data-i18n]');
+  const frCache = new Map();
+  i18nEls.forEach(el => frCache.set(el, el.innerHTML));
+
+  let lang = 'fr';
+  const langBtn = document.getElementById('langToggle');
+
+  function applyLang(l){
+    i18nEls.forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      el.innerHTML = (l === 'fr') ? frCache.get(el) : (en[key] ?? frCache.get(el));
+    });
+    document.documentElement.lang = l;
+    langBtn.textContent = (l === 'fr') ? 'EN' : 'FR';
+  }
+
+  langBtn.addEventListener('click', () => {
+    lang = (lang === 'fr') ? 'en' : 'fr';
+    applyLang(lang);
+  });
+
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  els.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
